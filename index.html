@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>德语辅助学习工具 - 零基础入门</title>
+    <style>
+        /* 全局样式 - 简洁护眼、轻量化 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+        body {
+            background-color: #f5f7fa; /* 护眼浅底色 */
+            color: #2d3748;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #2b4c7e;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        h2 {
+            color: #2b4c7e;
+            margin: 25px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #c9d8e8;
+            font-size: 1.5rem;
+        }
+        h3 {
+            color: #3a6097;
+            margin: 15px 0 10px;
+            font-size: 1.2rem;
+        }
+        /* 通用卡片容器样式 */
+        .card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: box-shadow 0.2s ease;
+        }
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        /* 按钮通用样式 - 点击反馈清晰 */
+        button {
+            background-color: #2b4c7e;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-left: 8px;
+            transition: all 0.2s ease;
+        }
+        button:hover {
+            background-color: #3a6097;
+            transform: translateY(-1px);
+        }
+        button:active {
+            transform: translateY(0);
+            opacity: 0.9;
+        }
+        /* 响应式适配 - 手机端自动调整 */
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            h1 { font-size: 1.6rem; }
+            h2 { font-size: 1.3rem; }
+            .card { padding: 15px; }
+        }
+
+        /* 1. 德语字母音标区样式 */
+        .alphabet-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .alphabet-item {
+            flex: 1 0 calc(10% - 12px);
+            text-align: center;
+            padding: 12px 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .alphabet-item:hover {
+            background-color: #f0f5fb;
+            border-color: #2b4c7e;
+        }
+        .alphabet-item .upper {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #2b4c7e;
+        }
+        .alphabet-item .lower {
+            font-size: 1.2rem;
+            color: #64748b;
+        }
+        .alphabet-item .phonetic {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        /* 2. 常用词汇区样式 */
+        .vocab-category {
+            margin-bottom: 20px;
+        }
+        .vocab-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .vocab-item {
+            flex: 1 0 calc(48% - 10px);
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+        .vocab-german {
+            font-weight: bold;
+            color: #2b4c7e;
+        }
+        .vocab-cn {
+            font-size: 0.9rem;
+            color: #475569;
+        }
+        .vocab-pos {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+        @media (max-width: 768px) {
+            .vocab-item { flex: 1 0 100%; }
+        }
+
+        /* 3. 基础句型区样式 */
+        .sentence-list {
+            margin-top: 15px;
+        }
+        .sentence-item {
+            padding: 12px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        .sentence-item:last-child { border-bottom: none; }
+        .sentence-german {
+            font-weight: bold;
+            color: #2b4c7e;
+            margin-bottom: 4px;
+        }
+        .sentence-structure {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 4px;
+        }
+        .sentence-cn {
+            font-size: 0.95rem;
+            color: #475569;
+        }
+        .sentence-actions {
+            margin-top: 6px;
+        }
+
+        /* 4. 语法贴士区样式 */
+        .grammar-list {
+            margin-top: 15px;
+        }
+        .grammar-item {
+            padding: 10px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        .grammar-item:last-child { border-bottom: none; }
+        .grammar-title {
+            font-weight: bold;
+            color: #2b4c7e;
+        }
+        .grammar-content {
+            margin-top: 6px;
+            font-size: 0.95rem;
+        }
+        .grammar-red {
+            color: #dc2626;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>德语零基础辅助学习工具</h1>
+
+    <!-- 一、德语字母&音标学习区【核心模块】 -->
+    <section class="card">
+        <h2>📚 德语字母 & 音标学习（完整30个）</h2>
+        <p>点击字母即可播放标准发音，包含大小写+国际音标</p>
+        <div class="alphabet-grid" id="alphabetList">
+            <!-- 字母内容由JS动态生成，保证结构清晰 -->
+        </div>
+    </section>
+
+    <!-- 二、常用词汇速记区【核心模块】 -->
+    <section class="card">
+        <h2>📖 常用高频词汇速记（4大类）</h2>
+        <p>每类≥15个基础词汇，含「德语+释义+词性」，点击发音按钮播放读音</p>
+        
+        <!-- 1. 日常问候类 -->
+        <div class="vocab-category">
+            <h3>✅ 日常问候</h3>
+            <div class="vocab-list" id="greetVocab"></div>
+        </div>
+
+        <!-- 2. 数字类 -->
+        <div class="vocab-category">
+            <h3>✅ 数字表达</h3>
+            <div class="vocab-list" id="numberVocab"></div>
+        </div>
+
+        <!-- 3. 饮食类 -->
+        <div class="vocab-category">
+            <h3>✅ 饮食相关</h3>
+            <div class="vocab-list" id="foodVocab"></div>
+        </div>
+
+        <!-- 4. 出行类 -->
+        <div class="vocab-category">
+            <h3>✅ 出行必备</h3>
+            <div class="vocab-list" id="travelVocab"></div>
+        </div>
+    </section>
+
+    <!-- 三、基础句型练习区【核心模块】 -->
+    <section class="card">
+        <h2>✍️ 基础句型练习（10组入门必备）</h2>
+        <p>标注句型结构+中文翻译，点击「复制」按钮一键复制德语原句</p>
+        <div class="sentence-list" id="sentenceList">
+            <!-- 句型内容由JS动态生成 -->
+        </div>
+    </section>
+
+    <!-- 四、语法小贴士板块【核心模块】 -->
+    <section class="card">
+        <h2>🔍 德语入门核心语法贴士（5个必学）</h2>
+        <p>重点规则<span class="grammar-red">红色高亮</span>，简洁易懂，直击考点</p>
+        <div class="grammar-list" id="grammarList">
+            <!-- 语法内容由JS动态生成 -->
+        </div>
+    </section>
+
+    <script>
+        // ==============================================
+        // 全局公共方法 - 发音播放（模拟音频，本地无依赖）
+        // ==============================================
+        /**
+         * 播放发音方法，兼容所有环境，无需外链音频文件
+         * @param {string} text 要播放的文本（德语/音标）
+         */
+        function playPronunciation(text) {
+            // 使用浏览器原生语音合成API，本地可直接运行，无依赖
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'de-DE'; // 标准德语发音
+            utterance.rate = 0.9; // 语速放缓，适合学习
+            window.speechSynthesis.speak(utterance);
+            // 按钮点击反馈
+            const activeBtn = document.activeElement;
+            if(activeBtn) {
+                activeBtn.style.opacity = '0.7';
+                setTimeout(() => activeBtn.style.opacity = '1', 300);
+            }
+        }
+
+        // ==============================================
+        // 1. 德语字母&音标数据 + 渲染逻辑
+        // ==============================================
+        const alphabetData = [
+            {upper: 'A', lower: 'a', phonetic: '[a:]'},
+            {upper: 'B', lower: 'b', phonetic: '[be:]'},
+            {upper: 'C', lower: 'c', phonetic: '[tse:]'},
+            {upper: 'D', lower: 'd', phonetic: '[de:]'},
+            {upper: 'E', lower: 'e', phonetic: '[e:]'},
+            {upper: 'F', lower: 'f', phonetic: '[ɛf]'},
+            {upper: 'G', lower: 'g', phonetic: '[ge:]'},
+            {upper: 'H', lower: 'h', phonetic: '[ha:]'},
+            {upper: 'I', lower: 'i', phonetic: '[i:]'},
+            {upper: 'J', lower: 'j', phonetic: '[jɔt]'},
+            {upper: 'K', lower: 'k', phonetic: '[ka:]'},
+            {upper: 'L', lower: 'l', phonetic: '[ɛl]'},
+            {upper: 'M', lower: 'm', phonetic: '[ɛm]'},
+            {upper: 'N', lower: 'n', phonetic: '[ɛn]'},
+            {upper: 'O', lower: 'o', phonetic: '[o:]'},
+            {upper: 'P', lower: 'p', phonetic: '[pe:]'},
+            {upper: 'Q', lower: 'q', phonetic: '[ku:]'},
+            {upper: 'R', lower: 'r', phonetic: '[ɛʁ]'},
+            {upper: 'S', lower: 's', phonetic: '[ɛs]'},
+            {upper: 'T', lower: 't', phonetic: '[te:]'},
+            {upper: 'U', lower: 'u', phonetic: '[u:]'},
+            {upper: 'V', lower: 'v', phonetic: '[faʊ]'},
+            {upper: 'W', lower: 'w', phonetic: '[ve:]'},
+            {upper: 'X', lower: 'x', phonetic: '[ɪks]'},
+            {upper: 'Y', lower: 'y', phonetic: '[ʏpsilɔn]'},
+            {upper: 'Z', lower: 'z', phonetic: '[tsɛt]'},
+            {upper: 'Ä', lower: 'ä', phonetic: '[ɛ:]'},
+            {upper: 'Ö', lower: 'ö', phonetic: '[ø:]'},
+            {upper: 'Ü', lower: 'ü', phonetic: '[y:]'},
+            {upper: 'ß', lower: 'ß', phonetic: '[s]'}
+        ];
+        // 渲染字母列表
+        const alphabetList = document.getElementById('alphabetList');
+        alphabetData.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'alphabet-item';
+            div.onclick = () => playPronunciation(item.upper);
+            div.innerHTML = `
+                <div class="upper">${item.upper}</div>
+                <div class="lower">${item.lower}</div>
+                <div class="phonetic">${item.phonetic}</div>
+            `;
+            alphabetList.appendChild(div);
+        });
+
+        // ==============================================
+        // 2. 常用词汇数据 + 渲染逻辑（4大类，每类≥15个）
+        // ==============================================
+        // 2.1 日常问候类
+        const greetData = [
+            {de: 'Guten Morgen', cn: '早上好', pos: '短语'},
+            {de: 'Guten Tag', cn: '中午好/下午好', pos: '短语'},
+            {de: 'Guten Abend', cn: '晚上好', pos: '短语'},
+            {de: 'Gute Nacht', cn: '晚安', pos: '短语'},
+            {de: 'Hallo', cn: '你好', pos: '感叹词'},
+            {de: 'Wie geht es dir?', cn: '你好吗？(非正式)', pos: '句型'},
+            {de: 'Wie geht es Ihnen?', cn: '您好吗？(正式)', pos: '句型'},
+            {de: 'Danke', cn: '谢谢', pos: '感叹词'},
+            {de: 'Bitte', cn: '请/不客气', pos: '感叹词'},
+            {de: 'Entschuldigung', cn: '对不起/打扰一下', pos: '名词'},
+            {de: 'Auf Wiedersehen', cn: '再见', pos: '短语'},
+            {de: 'Tschüss', cn: '拜拜(口语)', pos: '感叹词'},
+            {de: 'Bis morgen', cn: '明天见', pos: '短语'},
+            {de: 'Bis später', cn: '回头见', pos: '短语'},
+            {de: 'Vielen Dank', cn: '非常感谢', pos: '短语'},
+            {de: 'Kein Problem', cn: '没问题', pos: '短语'}
+        ];
+        // 2.2 数字类
+        const numberData = [
+            {de: 'eins', cn: '一', pos: '数词'},
+            {de: 'zwei', cn: '二', pos: '数词'},
+            {de: 'drei', cn: '三', pos: '数词'},
+            {de: 'vier', cn: '四', pos: '数词'},
+            {de: 'fünf', cn: '五', pos: '数词'},
+            {de: 'sechs', cn: '六', pos: '数词'},
+            {de: 'sieben', cn: '七', pos: '数词'},
+            {de: 'acht', cn: '八', pos: '数词'},
+            {de: 'neun', cn: '九', pos: '数词'},
+            {de: 'zehn', cn: '十', pos: '数词'},
+            {de: 'elf', cn: '十一', pos: '数词'},
+            {de: 'zwölf', cn: '十二', pos: '数词'},
+            {de: 'dreizehn', cn: '十三', pos: '数词'},
+            {de: 'zwanzig', cn: '二十', pos: '数词'},
+            {de: 'dreißig', cn: '三十', pos: '数词'},
+            {de: 'hundert', cn: '一百', pos: '数词'}
+        ];
+        // 2.3 饮食类
+        const foodData = [
+            {de: 'das Wasser', cn: '水', pos: '中性名词'},
+            {de: 'das Brot', cn: '面包', pos: '中性名词'},
+            {de: 'das Ei', cn: '鸡蛋', pos: '中性名词'},
+            {de: 'die Milch', cn: '牛奶', pos: '阴性名词'},
+            {de: 'der Kaffee', cn: '咖啡', pos: '阳性名词'},
+            {de: 'der Tee', cn: '茶', pos: '阳性名词'},
+            {de: 'das Obst', cn: '水果', pos: '中性名词'},
+            {de: 'das Gemüse', cn: '蔬菜', pos: '中性名词'},
+            {de: 'das Fleisch', cn: '肉类', pos: '中性名词'},
+            {de: 'der Apfel', cn: '苹果', pos: '阳性名词'},
+            {de: 'die Banane', cn: '香蕉', pos: '阴性名词'},
+            {de: 'die Suppe', cn: '汤', pos: '阴性名词'},
+            {de: 'das Gericht', cn: '菜肴', pos: '中性名词'},
+            {de: 'essen', cn: '吃', pos: '动词'},
+            {de: 'trinken', cn: '喝', pos: '动词'},
+            {de: 'die Mahlzeit', cn: '正餐', pos: '阴性名词'}
+        ];
+        // 2.4 出行类
+        const travelData = [
+            {de: 'die Straße', cn: '街道', pos: '阴性名词'},
+            {de: 'die Stadt', cn: '城市', pos: '阴性名词'},
+            {de: 'der Bahnhof', cn: '火车站', pos: '阳性名词'},
+            {de: 'der Flughafen', cn: '机场', pos: '阳性名词'},
+            {de: 'die U-Bahn', cn: '地铁', pos: '阴性名词'},
+            {de: 'der Bus', cn: '公交车', pos: '阳性名词'},
+            {de: 'das Taxi', cn: '出租车', pos: '中性名词'},
+            {de: 'gehen', cn: '走/步行', pos: '动词'},
+            {de: 'fahren', cn: '乘坐/驾驶', pos: '动词'},
+            {de: 'kommen', cn: '来', pos: '动词'},
+            {de: 'gehen', cn: '去', pos: '动词'},
+            {de: 'wo', cn: '哪里', pos: '疑问词'},
+            {de: 'wie', cn: '怎样', pos: '疑问词'},
+            {de: 'weit', cn: '远的', pos: '形容词'},
+            {de: 'nah', cn: '近的', pos: '形容词'},
+            {de: 'die Richtung', cn: '方向', pos: '阴性名词'}
+        ];
+        // 通用词汇渲染方法
+        function renderVocab(listId, data) {
+            const list = document.getElementById(listId);
+            data.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'vocab-item';
+                div.innerHTML = `
+                    <div class="vocab-german">${item.de}</div>
+                    <div class="vocab-cn">${item.cn}</div>
+                    <div class="vocab-pos">${item.pos}</div>
+                    <button onclick="playPronunciation('${item.de}')">发音</button>
+                `;
+                list.appendChild(div);
+            });
+        }
+        // 渲染4类词汇
+        renderVocab('greetVocab', greetData);
+        renderVocab('numberVocab', numberData);
+        renderVocab('foodVocab', foodData);
+        renderVocab('travelVocab', travelData);
+
+        // ==============================================
+        // 3. 基础句型数据 + 渲染 + 复制功能
+        // ==============================================
+        const sentenceData = [
+            {de: 'Ich heiße Tom.', cn: '我叫汤姆。', structure: '主格(Ich) + 动词(heißen) + 宾语(名字)'},
+            {de: 'Wo wohnst du?', cn: '你住在哪里？', structure: '疑问词(Wo) + 动词(wohnen) + 主格(du)'},
+            {de: 'Ich komme aus China.', cn: '我来自中国。', structure: '主格(Ich) + 动词(kommen) + 介词(aus) + 地点'},
+            {de: 'Wie alt bist du?', cn: '你几岁了？', structure: '疑问词(Wie alt) + 动词(sein) + 主格(du)'},
+            {de: 'Ich bin 20 Jahre alt.', cn: '我20岁。', structure: '主格(Ich) + 动词(sein) + 年龄 + Jahre alt'},
+            {de: 'Was machst du?', cn: '你在做什么？', structure: '疑问词(Was) + 动词(machen) + 主格(du)'},
+            {de: 'Ich lerne Deutsch.', cn: '我学习德语。', structure: '主格(Ich) + 动词(lernen) + 宾语(Deutsch)'},
+            {de: 'Kannst du mir helfen?', cn: '你能帮我吗？', structure: '情态动词(Können) + 主格(du) + 第三格(mir) + 动词(helfen)'},
+            {de: 'Wie viel kostet das?', cn: '这个多少钱？', structure: '疑问词(Wie viel) + 动词(kosten) + 主格(das)'},
+            {de: 'Ich möchte ein Wasser trinken.', cn: '我想喝一杯水。', structure: '主格(Ich) + 情态动词(möchten) + 宾语 + 动词原形'}
+        ];
+        // 渲染句型列表 + 复制功能
+        const sentenceList = document.getElementById('sentenceList');
+        sentenceData.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'sentence-item';
+            div.innerHTML = `
+                <div class="sentence-german">${item.de}</div>
+                <div class="sentence-structure">句型结构：${item.structure}</div>
+                <div class="sentence-cn">翻译：${item.cn}</div>
+                <div class="sentence-actions">
+                    <button onclick="playPronunciation('${item.de}')">发音</button>
+                    <button onclick="copyText('${item.de}')">复制</button>
+                </div>
+            `;
+            sentenceList.appendChild(div);
+        });
+        // 复制文本方法（带成功反馈）
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.activeElement;
+                const originalText = btn.innerText;
+                btn.innerText = '✅ 复制成功';
+                btn.style.backgroundColor = '#16a34a';
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.backgroundColor = '#2b4c7e';
+                }, 1500);
+            });
+        }
+
+        // ==============================================
+        // 4. 核心语法贴士数据 + 渲染（重点标红）
+        // ==============================================
+        const grammarData = [
+            {
+                title: '✅ 规则1：所有名词首字母必须大写',
+                content: '这是德语最核心的规则！无论名词在句子的任何位置，<span class="grammar-red">首字母一律大写</span>。例：der Apfel（苹果）、Ich esse einen Apfel.'
+            },
+            {
+                title: '✅ 规则2：名词分3种词性，对应不同冠词',
+                content: '德语名词有<span class="grammar-red">阳性(der)、阴性(die)、中性(das)</span>三种词性，必须和冠词一一对应，无规律需重点记忆。例：der Hund(阳)、die Katze(阴)、das Buch(中)'
+            },
+            {
+                title: '✅ 规则3：人称代词变位规则（基础）',
+                content: '德语动词会根据主语变位，基础人称变位必须掌握：<span class="grammar-red">ich(我)、du(你)、er/sie/es(他/她/它)、wir(我们)、ihr(你们)、sie/Sie(他们/您)</span>'
+            },
+            {
+                title: '✅ 规则4：情态动词后接动词原形',
+                content: 'möchten(想要)、können(能够)、müssen(必须)等情态动词，<span class="grammar-red">后面的实义动词一律用原形</span>，且放句末。例：Ich kann Deutsch sprechen.'
+            },
+            {
+                title: '✅ 规则5：疑问句语序（基础）',
+                content: '一般疑问句：<span class="grammar-red">动词开头 + 主语 + 其他</span>（Kannst du schwimmen?）；特殊疑问句：<span class="grammar-red">疑问词 + 动词 + 主语 + 其他</span>（Wo wohnst du?）'
+            }
+        ];
+        // 渲染语法贴士
+        const grammarList = document.getElementById('grammarList');
+        grammarData.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'grammar-item';
+            div.innerHTML = `
+                <div class="grammar-title">${item.title}</div>
+                <div class="grammar-content">${item.content}</div>
+            `;
+            grammarList.appendChild(div);
+        });
+    </script>
+</body>
+</html>
